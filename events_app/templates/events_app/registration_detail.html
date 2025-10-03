@@ -1,0 +1,11 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Inscrição</h1>
+<p><strong>Participante:</strong> <a href="{% url 'participant_detail' object.participant.pk %}">{{ object.participant }}</a></p>
+<p><strong>Evento:</strong> <a href="{% url 'event_detail' object.event.pk %}">{{ object.event }}</a></p>
+<p><strong>Data:</strong> {{ object.registration_date }}</p>
+<p><strong>Status:</strong> {{ object.get_status_display }}</p>
+<p><strong>Observações:</strong><br/>{{ object.notes|default:'-' }}</p>
+<a href="{% url 'registration_edit' object.pk %}">Editar</a> |
+<a href="{% url 'registration_list' %}">Voltar</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>{{ object.title }}</h1>
+<p><strong>Data:</strong> {{ object.date }}</p>
+<p><strong>Local:</strong> {{ object.location }}</p>
+<p><strong>Descrição:</strong><br/>{{ object.description|default:'-' }}</p>
+<p><strong>Organizador:</strong> <a href="{% url 'organizer_detail' object.organizer.pk %}">{{ object.organizer }}</a></p>
+
+<h3>Palestras</h3>
+<ul>
+  {% for t in object.talks.all %}
+    <li><a href="{% url 'talk_detail' t.pk %}">{{ t.title }}</a> — {{ t.speaker }}</li>
+  {% empty %}
+    <li>Sem palestras</li>
+  {% endfor %}
+</ul>
+
+<h3>Inscrições</h3>
+<ul>
+  {% for r in object.registrations.all %}
+    <li>{{ r.participant }} — {{ r.get_status_display }}</li>
+  {% empty %}
+    <li>Sem inscrições</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'event_edit' object.pk %}">Editar</a> |
+<a href="{% url 'event_list' %}">Voltar</a>
+{% endblock %}

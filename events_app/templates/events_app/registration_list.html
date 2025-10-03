@@ -1,0 +1,24 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Inscrições</h1>
+<a class="button" href="{% url 'registration_add' %}"> Nova Inscrição</a>
+<table>
+<thead><tr><th>Participante</th><th>Evento</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+<tbody>
+{% for r in registrations %}
+<tr>
+  <td><a href="{% url 'participant_detail' r.participant.pk %}">{{ r.participant }}</a></td>
+  <td><a href="{% url 'event_detail' r.event.pk %}">{{ r.event }}</a></td>
+  <td>{{ r.registration_date }}</td>
+  <td>{{ r.get_status_display }}</td>
+  <td>
+    <a href="{% url 'registration_edit' r.pk %}">Editar</a> |
+    <a href="{% url 'registration_delete' r.pk %}">Remover</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">Nenhuma inscrição.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

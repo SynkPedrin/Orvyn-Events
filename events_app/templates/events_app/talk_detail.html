@@ -1,0 +1,10 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>{{ object.title }}</h1>
+<p><strong>Palestrante:</strong> {{ object.speaker }}</p>
+<p><strong>Início:</strong> {{ object.start_time }} — <strong>Fim:</strong> {{ object.end_time }}</p>
+<p><strong>Descrição:</strong><br/>{{ object.description|default:'-' }}</p>
+<p><strong>Evento:</strong> <a href="{% url 'event_detail' object.event.pk %}">{{ object.event.title }}</a></p>
+<a href="{% url 'talk_edit' object.pk %}">Editar</a> |
+<a href="{% url 'talk_list' %}">Voltar</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Confirma remoção?</h1>
+<p>Remover inscrição: <strong>{{ object }}</strong></p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Sim, remover</button>
+  <a href="{% url 'registration_list' %}">Cancelar</a>
+</form>
+{% endblock %}

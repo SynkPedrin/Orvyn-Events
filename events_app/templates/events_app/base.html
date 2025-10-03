@@ -1,0 +1,46 @@
+<!-- ==================== BASE.HTML (CORRIGIDO) ==================== -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Eventos - Sistema</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% load static %}
+    <link rel="stylesheet" href="/static/events_app/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <div class="navbar-subtitle">
+      ORVYN EVENTS
+    </div>
+
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="{% url 'home' %}">Início</a></li>
+      <li class="nav-item"><a href="{% url 'organizer_list' %}">Organizadores</a></li>
+      <li class="nav-item"><a href="{% url 'participant_list' %}">Participantes</a></li>
+      <li class="nav-item"><a href="{% url 'registration_list' %}">Inscrições</a></li>
+      <li class="nav-item"><a href="{% url 'talk_list' %}">Palestras</a></li>
+      <li class="nav-item"><a href="/admin/">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+      <p>Pedro Gabriel Andrade Vengeroles® | TDS 4º Termo</p>
+  </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,23 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Participantes</h1>
+<a class="button" href="{% url 'participant_add' %}"> Novo Participante</a>
+<table>
+<thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Ações</th></tr></thead>
+<tbody>
+{% for p in participants %}
+<tr>
+  <td><a href="{% url 'participant_detail' p.pk %}">{{ p.first_name }} {{ p.last_name }}</a></td>
+  <td>{{ p.email }}</td>
+  <td>{{ p.phone }}</td>
+  <td>
+    <a href="{% url 'participant_edit' p.pk %}">Editar</a> |
+    <a href="{% url 'participant_delete' p.pk %}">Remover</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">Nenhum participante.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

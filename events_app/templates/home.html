@@ -1,0 +1,80 @@
+
+
+{% extends 'events_app/base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Bem-vindo ao ORVYN EVENTS</h1>
+    <p>Gerencie seus eventos, palestrantes e participantes de forma profissional e eficiente</p>
+    <div class="hero-buttons">
+        <a href="{% url 'event_add' %}" class="botao">Criar Novo Evento</a>
+        <a href="{% url 'event_list' %}" class="botao" style="background: linear-gradient(135deg, #2d0052, #1a0033);">Ver Todos os Eventos</a>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_events|default:"0" }}</div>
+        <div class="stat-label">Eventos</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_participants|default:"0" }}</div>
+        <div class="stat-label">Participantes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_talks|default:"0" }}</div>
+        <div class="stat-label">Palestras</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_organizers|default:"0" }}</div>
+        <div class="stat-label">Organizadores</div>
+    </div>
+</div>
+
+{% if upcoming_events %}
+<div class="section-title">
+    <h2>Próximos Eventos</h2>
+</div>
+<div class="events-grid">
+    {% for event in upcoming_events|slice:":3" %}
+    <div class="event-card">
+        <h3>{{ event.title }}</h3>
+        <p class="event-date">📅 {{ event.date|date:"d/m/Y" }}</p>
+        <p><strong>Local:</strong> {{ event.location }}</p>
+        <p>{{ event.description|truncatewords:15 }}</p>
+        <p><strong>Organizador:</strong> {{ event.organizer.name }}</p>
+        <div style="margin-top: 1.5rem;">
+            <a href="{% url 'event_detail' event.id %}" class="botao">Ver Detalhes</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+
+
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Eventos</h1>
+<a class="botao" href="{% url 'event_add' %}">+ Novo Evento</a>
+<table>
+<thead><tr><th>Título</th><th>Data</th><th>Local</th><th>Organizador</th><th>Ações</th></tr></thead>
+<tbody>
+{% for e in events %}
+<tr>
+  <td><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></td>
+  <td>{{ e.date|date:"d/m/Y" }}</td>
+  <td>{{ e.location }}</td>
+  <td>{{ e.organizer }}</td>
+  <td>
+    <a href="{% url 'event_edit' e.pk %}">Editar</a> |
+    <a href="{% url 'event_delete' e.pk %}">Remover</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">Nenhum evento.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

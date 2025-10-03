@@ -1,0 +1,23 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Organizadores</h1>
+<a class="button" href="{% url 'organizer_add' %}"> Novo Organizador</a>
+<table>
+<thead><tr><th>Nome</th><th>Email</th><th>Telefone</th><th>Ações</th></tr></thead>
+<tbody>
+{% for o in organizers %}
+<tr>
+  <td><a href="{% url 'organizer_detail' o.pk %}">{{ o.name }}</a></td>
+  <td>{{ o.email }}</td>
+  <td>{{ o.phone }}</td>
+  <td>
+    <a href="{% url 'organizer_edit' o.pk %}">Editar</a> |
+    <a href="{% url 'organizer_delete' o.pk %}">Remover</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">Nenhum organizador cadastrado.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

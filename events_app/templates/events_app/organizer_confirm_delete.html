@@ -1,0 +1,9 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Confirma remoção?</h1>
+<p>Remover organizador: <strong>{{ object.name }}</strong></p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Sim, remover</button>
+  <a href="{% url 'organizer_list' %}">Cancelar</a>
+</form>
+{% endblock %}

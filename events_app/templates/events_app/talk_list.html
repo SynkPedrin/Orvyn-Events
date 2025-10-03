@@ -1,0 +1,23 @@
+{% extends 'events_app/base.html' %}
+{% block content %}
+<h1>Palestras</h1>
+<a class="button" href="{% url 'talk_add' %}"> Nova Palestra</a>
+<table>
+<thead><tr><th>Título</th><th>Palestrante</th><th>Evento</th><th>Ações</th></tr></thead>
+<tbody>
+{% for t in talks %}
+<tr>
+  <td><a href="{% url 'talk_detail' t.pk %}">{{ t.title }}</a></td>
+  <td>{{ t.speaker }}</td>
+  <td><a href="{% url 'event_detail' t.event.pk %}">{{ t.event.title }}</a></td>
+  <td>
+    <a href="{% url 'talk_edit' t.pk %}">Editar</a> |
+    <a href="{% url 'talk_delete' t.pk %}">Remover</a>
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="4">Nenhuma palestra.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
